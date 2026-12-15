@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Nhập Liệu Đơn Vị</title>
+  <!-- Thư viện SheetJS để xuất file Excel (.xlsx) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    body { font-family: sans-serif; background: #f4f6f8; padding: 20px; margin: 0; }
+    .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 1200px; margin: auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #0066cc; color: white; font-size: 14px; }
+    textarea { width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 6px; box-sizing: border-box; font-family: inherit; resize: vertical; font-size: 13px; }
+    .actions { margin-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-save { padding: 12px 24px; background: #28a745; color: white; border: none; border-radius: 4px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .btn-save:disabled { background: #999; }
+    .btn-excel { padding: 12px 20px; background: #1d6f42; color: white; border: none; border-radius: 4px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .btn-excel:hover { background: #155734; }
+    .logout { background: #dc3545; color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    #status { margin-left: 10px; font-weight: bold; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h3 style="margin:0;" id="tenTaiKhoan">Đang tải...</h3>
+        <small style="color:#666;" id="soLuongDoi"></small>
+      </div>
+      <button class="logout" onclick="dangXuat()">Đăng xuất</button>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 45px; text-align:center;">STT</th>
+            <th style="width: 180px;">Đơn vị / Đội</th>
+            <th>Nội dung 1</th>
+            <th>Nội dung 2</th>
+            <th>Nội dung 3</th>
+            <th>Nội dung 4</th>
+            <th>Nội dung 5</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <button class="btn-save" id="btnSave" onclick="luuTatCa()">Lưu toàn bộ dữ liệu</button>
+      <button class="btn-excel" onclick="xuatExcel()">Xuất Excel (.xlsx)</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <script>
+    const sessionData = JSON.parse(localStorage.getItem('donViHienTai'));
+    
+    if (!sessionData || !sessionData.items) {
+      window.location.href = '/login.html';
+    } else {
+      document.getElementById('tenTaiKhoan').innerText = `Tài khoản: ${sessionData.tai_khoan}`;
+      document.getElementById('soLuongDoi').innerText = `Phạm vi nhập liệu: ${sessionData.items.length} đầu mối`;
+      renderTable(sessionData.items);
+    }
+
+    function renderTable(items) {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = items.map(item => `
+        <tr data-stt="${item.stt}">
+          <td style="text-align:center; font-weight:bold;">${item.stt}</td>
+          <td><strong>${item.ten_don_vi || ''}</strong></td>
+          <td><textarea rows="2" class="nd1">${item.noidung1 || ''}</textarea></td>
+          <td><textarea rows="2" class="nd2">${item.noidung2 || ''}</textarea></td>
+          <td><textarea rows="2" class="nd3">${item.noidung3 || ''}</textarea></td>
+          <td><textarea rows="2" class="nd4">${item.noidung4 || ''}</textarea></td>
+          <td><textarea rows="2" class="nd5">${item.noidung5 || ''}</textarea></td>
+        </tr>
+      `).join('');
+    }
+
+    function layDuLieuTuBang() {
+      const rows = document.querySelectorAll('#tableBody tr');
+      return Array.from(rows).map(tr => ({
+        stt: Number(tr.getAttribute('data-stt')),
+        ten_don_vi: tr.children[1].innerText,
+        noidung1: tr.querySelector('.nd1').value,
+        noidung2: tr.querySelector('.nd2').value,
+        noidung3: tr.querySelector('.nd3').value,
+        noidung4: tr.querySelector('.nd4').value,
+        noidung5: tr.querySelector('.nd5').value
+      }));
+    }
+
+    async function luuTatCa() {
+      const btn = document.getElementById('btnSave');
+      const status = document.getElementById('status');
+      const updatedItems = layDuLieuTuBang();
+
+      btn.disabled = true;
+      btn.innerText = "Đang lưu dữ liệu...";
+      status.innerText = "";
+
+      try {
+        const res = await fetch('/api/update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tai_khoan: sessionData.tai_khoan, items: updatedItems })
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          status.style.color = "green";
+          status.innerText = "✓ " + result.message;
+          sessionData.items = updatedItems;
+          localStorage.setItem('donViHienTai', JSON.stringify(sessionData));
+        } else {
+          status.style.color = "red";
+          status.innerText = "✕ " + result.message;
+        }
+      } catch (e) {
+        status.style.color = "red";
+        status.innerText = "✕ Lỗi kết nối, vui lòng thử lại!";
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Lưu toàn bộ dữ liệu";
+      }
+    }
+
+    function xuatExcel() {
+      const currentRows = layDuLieuTuBang();
+      
+      const excelData = currentRows.map(item => ({
+        "STT": item.stt,
+        "Đơn vị / Đội": item.ten_don_vi,
+        "Nội dung 1": item.noidung1,
+        "Nội dung 2": item.noidung2,
+        "Nội dung 3": item.noidung3,
+        "Nội dung 4": item.noidung4,
+        "Nội dung 5": item.noidung5
+      }));
+
+      const worksheet = XLSX.utils.json_to_sheet(excelData);
+      
+      worksheet['!cols'] = [
+        { wch: 6 },
+        { wch: 25 },
+        { wch: 30 },
+        { wch: 30 },
+        { wch: 30 },
+        { wch: 30 },
+        { wch: 30 }
+      ];
+
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "BaoCao");
+
+      const today = new Date().toISOString().slice(0, 10);
+      const fileName = `BaoCao_${sessionData.tai_khoan}_${today}.xlsx`;
+      XLSX.writeFile(workbook, fileName);
+    }
+
+    function dangXuat() {
+      localStorage.removeItem('donViHienTai');
+      window.location.href = '/login.html';
+    }
+  </script>
+</body>
+</html>
