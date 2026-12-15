@@ -6,7 +6,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Thay link Web App của Google Apps Script vào đây (hoặc cấu hình biến môi trường trên Render)
-const APPS_SCRIPT_URL = process.env.APPS_SCRIPT_URL || "DÁN_LINK_WEB_APP_CỦA_BẠN_VÀO_ĐÂY";
+const APPS_SCRIPT_URL = process.env.APPS_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbwJ1mSlkZHUMzv6Xmo-0ekkM_jvae6xPBN1iPHdzvRQg3HP6zo-rgNlYcm17RumKUM/exec";
 
 // Chuyển hướng trang chủ mặc định về trang đăng nhập
 app.get('/', (req, res) => {
