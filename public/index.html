@@ -1,839 +1,452 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hệ thống nhập liệu đơn vị</title>
-
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-
-<style>
-:root {
-    --primary: #1f3c88;
-    --primary-dark: #162d68;
-    --primary-light: #eef3ff;
-    --success: #16845b;
-    --danger: #dc3545;
-    --bg: #f3f5f9;
-    --border: #e2e7f0;
-    --text: #25324b;
-    --muted: #718096;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 25px;
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-}
-
-/* HEADER */
-
-.top-header {
-    background: linear-gradient(120deg, #162d68, #2853a5);
-    color: white;
-    padding: 24px 30px;
-    border-radius: 12px 12px 0 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.brand-icon {
-    width: 48px;
-    height: 48px;
-    background: rgba(255,255,255,.15);
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 25px;
-}
-
-.brand h2 {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 700;
-}
-
-.brand p {
-    margin: 6px 0 0;
-    font-size: 13px;
-    color: #d5e1ff;
-}
-
-.logout {
-    background: rgba(255,255,255,.12);
-    border: 1px solid rgba(255,255,255,.3);
-    color: white;
-    padding: 10px 17px;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.logout:hover {
-    background: #dc3545;
-    border-color: #dc3545;
-}
-
-/* MAIN */
-
-.container {
-    max-width: 1500px;
-    margin: auto;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(20,40,80,.07);
-    overflow: hidden;
-}
-
-.content {
-    padding: 25px 30px 30px;
-}
-
-/* INFO CARDS */
-
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 25px;
-}
-
-.info-card {
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 17px 20px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    background: #fff;
-}
-
-.info-icon {
-    width: 43px;
-    height: 43px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 21px;
-    background: var(--primary-light);
-}
-
-.info-card small {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.info-card strong {
-    display: block;
-    margin-top: 5px;
-    font-size: 20px;
-    color: var(--primary);
-}
-
-/* SECTION */
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.section-heading h3 {
-    margin: 0;
-    font-size: 17px;
-    color: var(--primary-dark);
-}
-
-.section-heading p {
-    margin: 5px 0 0;
-    font-size: 12px;
-    color: var(--muted);
-}
-
-
-/* TABLE */
-
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: auto;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    max-height: 72vh;
-}
-
-table {
-    width: 100%;
-    min-width: 100%;
-    table-layout: fixed;
-    border-collapse: separate;
-    border-spacing: 0;
-}
-
-/* Tiêu đề bảng */
-thead th {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: #1f3c88;
-    color: white;
-    padding: 10px 6px;
-    font-size: 12px;
-    font-weight: 600;
-    text-align: center;
-    vertical-align: middle;
-    line-height: 1.4;
-    border-right: 1px solid rgba(255,255,255,.12);
-
-    /* Cho phép tiêu đề tự xuống dòng */
-    white-space: normal;
-    overflow-wrap: break-word;
-    word-break: normal;
-}
-
-/* Phân chia độ rộng các cột */
-thead th:nth-child(1),
-tbody td:nth-child(1) {
-    width: 5%;
-    text-align: center;
-}
-
-thead th:nth-child(2),
-tbody td:nth-child(2) {
-    width: 17%;
-}
-
-thead th:nth-child(n+3),
-tbody td:nth-child(n+3) {
-    width: 15.6%;
-}
-
-tbody td {
-    padding: 10px 7px;
-    border-bottom: 1px solid #e9edf4;
-    border-right: 1px solid #edf0f5;
-    vertical-align: top;
-    font-size: 12px;
-    overflow-wrap: break-word;
-}
-
-tbody tr:nth-child(even) {
-    background: #f8faff;
-}
-
-tbody tr:hover {
-    background: #eef4ff;
-}
-
-tbody td:first-child {
-    text-align: center;
-    font-weight: 700;
-    color: var(--primary);
-    padding-top: 17px;
-}
-
-.unit-name {
-    font-weight: 600;
-    color: #263b66;
-    line-height: 1.5;
-    min-width: 0;
-    padding-top: 5px;
-    display: block;
-}
-
-/* Ô nhập liệu */
-textarea {
-    width: 100%;
-    min-width: 0;
-    min-height: 125px;
-    padding: 9px;
-    border: 1px solid #dce2ed;
-    border-radius: 7px;
-    background: white;
-    font-family: inherit;
-    font-size: 12px;
-    line-height: 1.5;
-    color: #344054;
-    resize: vertical;
-    outline: none;
-    transition: .2s;
-}
-
-/* TEXTAREA */
-
-textarea {
-    width: 100%;
-    min-width: 180px;
-    min-height: 125px;
-    padding: 11px;
-    border: 1px solid #dce2ed;
-    border-radius: 7px;
-    background: white;
-    font-family: inherit;
-    font-size: 13px;
-    line-height: 1.6;
-    color: #344054;
-    resize: vertical;
-    outline: none;
-    transition: .2s;
-}
-
-textarea:hover {
-    border-color: #9aafd9;
-}
-
-textarea:focus {
-    border-color: #3564c5;
-    box-shadow: 0 0 0 3px rgba(53,100,197,.12);
-    background: #fff;
-}
-
-/* ACTIONS */
-
-.action-panel {
-    margin-top: 22px;
-    padding: 18px 20px;
-    background: #f8faff;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.action-note {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.action-buttons {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.btn {
-    border: none;
-    padding: 12px 20px;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.btn-save {
-    background: var(--primary);
-    color: white;
-}
-
-.btn-save:hover {
-    background: var(--primary-dark);
-    transform: translateY(-1px);
-}
-
-.btn-excel {
-    background: #16845b;
-    color: white;
-}
-
-.btn-excel:hover {
-    background: #106b49;
-    transform: translateY(-1px);
-}
-
-.btn:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-    transform: none;
-}
-
-/* STATUS */
-
-#status {
-    width: 100%;
-    font-size: 13px;
-    font-weight: 600;
-    margin-top: 5px;
-}
-
-.footer {
-    text-align: center;
-    padding: 17px;
-    color: #8a94a6;
-    font-size: 11px;
-    border-top: 1px solid var(--border);
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-
-    body {
-        padding: 10px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Nhập Liệu Đơn Vị</title>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    body { font-family: sans-serif; background: #f4f6f8; padding: 12px; margin: 0; }
+    .container { 
+      background: white; 
+      padding: 16px; 
+      border-radius: 8px; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+      width: 100%; 
+      max-width: 100%; 
+      box-sizing: border-box;
+      margin: auto; 
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 12px; }
+    
+    /* Khu vực nút thống kê dành riêng cho ADMIN */
+    #adminStatsBar {
+      display: none;
+      margin-bottom: 12px;
+    }
+    .stat-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-stat {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+    .btn-da-nhap {
+      background: #e6f4ea;
+      color: #137333;
+      border-color: #ceead6;
+    }
+    .btn-da-nhap:hover, .btn-da-nhap.active {
+      background: #137333;
+      color: white;
+    }
+    .btn-chua-nhap {
+      background: #fce8e6;
+      color: #c5221f;
+      border-color: #fad2cf;
+    }
+    .btn-chua-nhap:hover, .btn-chua-nhap.active {
+      background: #c5221f;
+      color: white;
+    }
+    .btn-tat-ca {
+      background: #f1f3f4;
+      color: #3c4043;
+      border-color: #dadce0;
+    }
+    .btn-tat-ca:hover, .btn-tat-ca.active {
+      background: #5f6368;
+      color: white;
     }
 
-    .top-header {
-        padding: 18px;
+    /* Hộp danh sách xổ xuống khi click nút thống kê */
+    #statDetailBox {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .detail-chua-nhap {
+      background: #fff5f5;
+      border: 1px solid #feb2b2;
+      color: #c53030;
+    }
+    .detail-da-nhap {
+      background: #f0fff4;
+      border: 1px solid #9ae6b4;
+      color: #276749;
     }
 
-    .brand h2 {
-        font-size: 16px;
+    .stat-detail-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .stat-detail-list {
+      margin: 0;
+      padding-left: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 4px 22px;
+    }
+    .stat-detail-list li {
+      padding: 3px 0;
+      overflow-wrap: anywhere;
+    }
+    .stat-detail-empty {
+      font-weight: 600;
+    }
+    @media (max-width: 600px) {
+      .stat-buttons { display: grid; grid-template-columns: 1fr 1fr; }
+      .btn-stat { width: 100%; }
+      #btnStatTatCa { grid-column: 1 / -1; }
+      #statDetailBox { font-size: 13px; }
     }
 
-    .brand-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 20px;
+    /* Khung chứa bảng có cuộn dọc để ghim tiêu đề */
+    .table-wrapper {
+      max-height: 70vh;
+      overflow-y: auto;
+      border: 1px solid #ddd;
     }
 
-    .content {
-        padding: 16px;
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      table-layout: fixed; 
+    }
+    
+    th, td { 
+      border: 1px solid #ddd; 
+      padding: 6px; 
+      text-align: left; 
+      vertical-align: top; 
+      word-wrap: break-word;
+    }
+    
+    th { 
+      background: #0066cc; 
+      color: white; 
+      font-size: 13px; 
+      text-align: center;
+      vertical-align: middle;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      line-height: 1.3;
     }
 
-    .info-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
+    tr.chua-nhap { background-color: #fff8f8; }
+    .badge-chua-nhap { display: inline-block; color: #d93025; font-size: 12px; font-weight: bold; margin-top: 4px; }
+    .badge-da-nhap { display: inline-block; color: #188038; font-size: 12px; font-weight: bold; margin-top: 4px; }
+
+    textarea { 
+      width: 100%; 
+      border: 1px solid #ccc; 
+      border-radius: 4px; 
+      padding: 6px; 
+      box-sizing: border-box; 
+      font-family: inherit; 
+      resize: vertical; 
+      font-size: 14px; 
     }
 
-    .info-card {
-        padding: 13px;
-    }
-
-    .action-panel {
-        align-items: stretch;
-    }
-
-    .action-buttons {
-        width: 100%;
-    }
-
-    .action-buttons .btn {
-        flex: 1;
-    }
-
-    .logout {
-        padding: 9px;
-        font-size: 12px;
-    }
-}
-</style>
+    .actions { margin-top: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-save { padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; font-size: 14px; font-weight: bold; cursor: pointer; }
+    .btn-save:disabled { background: #999; }
+    .btn-excel { padding: 10px 18px; background: #1d6f42; color: white; border: none; border-radius: 4px; font-size: 14px; font-weight: bold; cursor: pointer; }
+    .btn-excel:hover { background: #155734; }
+    .logout { background: #dc3545; color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    #status { margin-left: 10px; font-weight: bold; font-size: 14px; }
+  </style>
 </head>
-
 <body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h3 style="margin:0;" id="tenTaiKhoan">Đang tải...</h3>
+        <small style="color:#666;" id="soLuongDoi"></small>
+      </div>
+      <button class="logout" onclick="dangXuat()">Đăng xuất</button>
+    </div>
 
-<div class="container">
-
-    <!-- HEADER -->
-
-    <div class="top-header">
-
-        <div class="brand">
-
-            <div class="brand-icon">▤</div>
-
-            <div>
-                <h2>HỆ THỐNG NHẬP LIỆU ĐƠN VỊ</h2>
-                <p>Hệ thống quản lý và tổng hợp thông tin báo cáo</p>
-            </div>
-
-        </div>
-
-        <button class="logout" onclick="dangXuat()">
-            ↪ Đăng xuất
+    <!-- Thanh nút thống kê dành riêng cho ADMIN -->
+    <div id="adminStatsBar">
+      <div class="stat-buttons">
+        <button type="button" id="btnStatDaNhap" class="btn-stat btn-da-nhap" onclick="toggleDanhSach('da-nhap')">
+          ✓ Đã nhập (<span id="countDaNhap">0</span>)
         </button>
-
+        <button type="button" id="btnStatChuaNhap" class="btn-stat btn-chua-nhap" onclick="toggleDanhSach('chua-nhap')">
+          ⚠ Chưa nhập (<span id="countChuaNhap">0</span>)
+        </button>
+        <button type="button" id="btnStatTatCa" class="btn-stat btn-tat-ca active" onclick="toggleDanhSach('tat-ca')">
+          Tất cả (<span id="countTatCa">0</span>)
+        </button>
+      </div>
+      <div id="statDetailBox"></div>
     </div>
 
-    <div class="content">
-
-        <!-- THÔNG TIN -->
-
-        <div class="info-grid">
-
-            <div class="info-card">
-                <div class="info-icon">👤</div>
-                <div>
-                    <small>TÀI KHOẢN ĐĂNG NHẬP</small>
-                    <strong id="tenTaiKhoan" style="font-size:16px">Đang tải...</strong>
-                </div>
-            </div>
-
-            <div class="info-card">
-                <div class="info-icon">▤</div>
-                <div>
-                    <small>TỔNG SỐ ĐẦU MỐI</small>
-                    <strong id="soLuongDoi">0</strong>
-                </div>
-            </div>
-
-            <div class="info-card">
-                <div class="info-icon">✓</div>
-                <div>
-                    <small>TRẠNG THÁI HỆ THỐNG</small>
-                    <strong style="font-size:16px;color:#16845b">
-                        Đang hoạt động
-                    </strong>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- BẢNG NHẬP LIỆU -->
-
-        <div class="section-heading">
-
-            <div>
-                <h3>▤ BẢNG THÔNG TIN NHẬP LIỆU</h3>
-                <p>Vui lòng kiểm tra và cập nhật đầy đủ nội dung trước khi lưu dữ liệu.</p>
-            </div>
-
-        </div>
-
-        <div class="table-wrapper">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th style="width:55px">STT</th>
-                        <th style="width:200px">ĐƠN VỊ / ĐỘI</th>
-                        <th>Nghị quyết/Kết luận thực hiện Nghị quyết của Ban chấp hành Trung ương Đảng/Bộ Chính trị (đang còn hiệu lực đến ngày 15/12/2026)</th>
-                        <th>Nghị quyết/Kết luận thực hiện Nghị quyết của Đảng uỷ Công an Trung ương (đang còn hiệu lực đến ngày 15/12/2026)</th>
-                        <th>Nghị quyết/Kết luận thực hiện Nghị quyết của Tỉnh uỷ (đang còn hiệu lực đến ngày 15/12/2026)</th>
-                        <th>Nghị quyết của Đảng uỷ Công an tỉnh (đang còn hiệu lực đến ngày 15/12/2026)</th>
-                        <th>Văn bản triển khai của Đảng uỷ/Ban Thường vụ Đảng uỷ Công an tỉnh </th>
-                    </tr>
-                </thead>
-
-                <tbody id="tableBody"></tbody>
-
-            </table>
-
-        </div>
-
-        <!-- ACTIONS -->
-
-        <div class="action-panel">
-
-            <div class="action-note">
-                <strong>Hướng dẫn:</strong>
-                Cập nhật nội dung và nhấn Lưu dữ liệu để đồng bộ lên hệ thống.
-            </div>
-
-            <div class="action-buttons">
-
-                <button class="btn btn-save" id="btnSave" onclick="luuTatCa()">
-                    ✓ Lưu toàn bộ dữ liệu
-                </button>
-
-                <button class="btn btn-excel" onclick="xuatExcel()">
-                    ⇩ Xuất Excel (.xlsx)
-                </button>
-
-            </div>
-
-            <div id="status"></div>
-
-        </div>
-
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 45px;">STT</th>
+            <th style="width: 160px;">Đơn vị / Đội</th>
+            <th>Nội dung 1</th>
+            <th>Nội dung 2</th>
+            <th>Nội dung 3</th>
+            <th>Nội dung 4</th>
+            <th>Nội dung 5</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
     </div>
 
-    <div class="footer">
-        HỆ THỐNG QUẢN LÝ VÀ TỔNG HỢP DỮ LIỆU NỘI BỘ
+    <div class="actions">
+      <button class="btn-save" id="btnSave" onclick="luuTatCa()">Lưu toàn bộ dữ liệu</button>
+      <button class="btn-excel" onclick="xuatExcel()">Xuất Excel (.xlsx)</button>
+      <span id="status"></span>
     </div>
+  </div>
 
-</div>
+  <script>
+    const sessionData = JSON.parse(localStorage.getItem('donViHienTai'));
+    const isAdmin = sessionData && String(sessionData.tai_khoan).trim().toUpperCase() === 'ADMIN';
+    let currentFilter = 'tat-ca';
+    
+    if (!sessionData || !sessionData.items) {
+      window.location.href = '/login.html';
+    } else {
+      document.getElementById('tenTaiKhoan').innerText = `Tài khoản: ${sessionData.tai_khoan}`;
+      document.getElementById('soLuongDoi').innerText = `Phạm vi quản lý: ${sessionData.items.length} đầu mối`;
+      renderTable(sessionData.items);
+      capNhatThongKeAdmin(sessionData.items);
+    }
 
-<script>
+    function laDongChuaNhap(item) {
+      return !String(item.noidung1 || '').trim() &&
+             !String(item.noidung2 || '').trim() &&
+             !String(item.noidung3 || '').trim() &&
+             !String(item.noidung4 || '').trim() &&
+             !String(item.noidung5 || '').trim();
+    }
 
-const sessionData = JSON.parse(localStorage.getItem('donViHienTai'));
+    function capNhatThongKeAdmin(items) {
+      if (!isAdmin) return;
+      document.getElementById('adminStatsBar').style.display = 'block';
 
-if (!sessionData || !Array.isArray(sessionData.items)) {
+      const chuaNhapList = items.filter(laDongChuaNhap);
+      const daNhapList = items.filter(i => !laDongChuaNhap(i));
 
-    window.location.href = '/login.html';
+      document.getElementById('countDaNhap').innerText = daNhapList.length;
+      document.getElementById('countChuaNhap').innerText = chuaNhapList.length;
+      document.getElementById('countTatCa').innerText = items.length;
+    }
 
-} else {
-
-    document.getElementById('tenTaiKhoan').innerText =
-        sessionData.tai_khoan;
-
-    document.getElementById('soLuongDoi').innerText =
-        sessionData.items.length;
-
-    renderTable(sessionData.items);
-
-}
-
-
-// HIỂN THỊ BẢNG
-
-function escapeHTML(value) {
-    return String(value ?? '').replace(/[&<>"']/g, char => ({
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
         '&': '&amp;',
         '<': '&lt;',
         '>': '&gt;',
         '"': '&quot;',
         "'": '&#39;'
-    })[char]);
-}
+      })[char]);
+    }
 
-function renderTable(items) {
+    function toggleDanhSach(loai) {
+      if (!isAdmin) return;
 
-    const tbody = document.getElementById('tableBody');
+      const detailBox = document.getElementById('statDetailBox');
+      const items = Array.isArray(sessionData.items) ? sessionData.items : [];
+      const chuaNhapList = items.filter(laDongChuaNhap);
+      const daNhapList = items.filter(i => !laDongChuaNhap(i));
 
-    tbody.innerHTML = items.map(item => `
+      // Nhấn lại nút đang chọn sẽ trở về xem tất cả.
+      if (currentFilter === loai && loai !== 'tat-ca') {
+        loai = 'tat-ca';
+      }
+      currentFilter = loai;
 
-        <tr data-stt="${Number(item.stt)}">
+      document.getElementById('btnStatDaNhap').classList.toggle('active', loai === 'da-nhap');
+      document.getElementById('btnStatChuaNhap').classList.toggle('active', loai === 'chua-nhap');
+      document.getElementById('btnStatTatCa').classList.toggle('active', loai === 'tat-ca');
 
-            <td>${escapeHTML(item.stt)}</td>
+      let list = [];
+      let title = '';
+      if (loai === 'chua-nhap') {
+        list = chuaNhapList;
+        title = `Danh sách ${list.length} đơn vị/đội chưa nhập`;
+        detailBox.className = 'detail-chua-nhap';
+      } else if (loai === 'da-nhap') {
+        list = daNhapList;
+        title = `Danh sách ${list.length} đơn vị/đội đã nhập`;
+        detailBox.className = 'detail-da-nhap';
+      }
 
-            <td>
-                <span class="unit-name">
-                    ${escapeHTML(item.ten_don_vi)}
-                </span>
-            </td>
+      if (loai === 'tat-ca') {
+        detailBox.style.display = 'none';
+        detailBox.innerHTML = '';
+      } else {
+        detailBox.style.display = 'block';
+        if (list.length === 0) {
+          detailBox.innerHTML = `<div class="stat-detail-empty">${escapeHTML(
+            loai === 'chua-nhap'
+              ? 'Không có đơn vị nào chưa nhập!'
+              : 'Chưa có đơn vị nào nhập dữ liệu.'
+          )}</div>`;
+        } else {
+          const listHtml = list.map(item =>
+            `<li><strong>${escapeHTML(item.ten_don_vi || 'Chưa có tên đơn vị')}</strong> (STT ${escapeHTML(item.stt)})</li>`
+          ).join('');
+          detailBox.innerHTML =
+            `<div class="stat-detail-title">${escapeHTML(title)}:</div>` +
+            `<ol class="stat-detail-list">${listHtml}</ol>`;
+        }
+      }
 
-            <td>
-                <textarea class="nd1">${escapeHTML(item.noidung1)}</textarea>
-            </td>
+      // Lọc đồng thời các dòng trong bảng.
+      document.querySelectorAll('#tableBody tr').forEach(tr => {
+        const isEmptyRow = tr.classList.contains('chua-nhap');
+        if (loai === 'tat-ca') {
+          tr.style.display = '';
+        } else if (loai === 'chua-nhap') {
+          tr.style.display = isEmptyRow ? '' : 'none';
+        } else {
+          tr.style.display = !isEmptyRow ? '' : 'none';
+        }
+      });
+    }
 
-            <td>
-                <textarea class="nd2">${escapeHTML(item.noidung2)}</textarea>
-            </td>
+    function renderTable(items) {
+      const tbody = document.getElementById('tableBody');
+      
+      tbody.innerHTML = items.map(item => {
+        const empty = laDongChuaNhap(item);
+        const rowClass = (isAdmin && empty) ? 'class="chua-nhap"' : '';
+        let badgeHtml = '';
+        if (isAdmin) {
+          badgeHtml = empty
+            ? '<br><span class="badge-chua-nhap">● Chưa nhập</span>'
+            : '<br><span class="badge-da-nhap">✓ Đã nhập</span>';
+        }
 
-            <td>
-                <textarea class="nd3">${escapeHTML(item.noidung3)}</textarea>
-            </td>
+        return `
+          <tr data-stt="${escapeHTML(item.stt)}" data-tendonvi="${escapeHTML(item.ten_don_vi || '')}" ${rowClass}>
+            <td style="text-align:center; font-weight:bold;">${escapeHTML(item.stt)}</td>
+            <td><strong>${escapeHTML(item.ten_don_vi || '')}</strong>${badgeHtml}</td>
+            <td><textarea rows="4" class="nd1">${escapeHTML(item.noidung1 || '')}</textarea></td>
+            <td><textarea rows="4" class="nd2">${escapeHTML(item.noidung2 || '')}</textarea></td>
+            <td><textarea rows="4" class="nd3">${escapeHTML(item.noidung3 || '')}</textarea></td>
+            <td><textarea rows="4" class="nd4">${escapeHTML(item.noidung4 || '')}</textarea></td>
+            <td><textarea rows="4" class="nd5">${escapeHTML(item.noidung5 || '')}</textarea></td>
+          </tr>
+        `;
+      }).join('');
+    }
 
-            <td>
-                <textarea class="nd4">${escapeHTML(item.noidung4)}</textarea>
-            </td>
-
-            <td>
-                <textarea class="nd5">${escapeHTML(item.noidung5)}</textarea>
-            </td>
-
-        </tr>
-
-    `).join('');
-
-}
-
-
-// LẤY DỮ LIỆU
-
-function layDuLieuTuBang() {
-
-    const rows = document.querySelectorAll('#tableBody tr');
-
-    return Array.from(rows).map(tr => ({
-
+    function layDuLieuTuBang() {
+      const rows = document.querySelectorAll('#tableBody tr');
+      return Array.from(rows).map(tr => ({
         stt: Number(tr.getAttribute('data-stt')),
-
-        ten_don_vi: tr.children[1].innerText.trim(),
-
+        ten_don_vi: tr.getAttribute('data-tendonvi'),
         noidung1: tr.querySelector('.nd1').value,
         noidung2: tr.querySelector('.nd2').value,
         noidung3: tr.querySelector('.nd3').value,
         noidung4: tr.querySelector('.nd4').value,
         noidung5: tr.querySelector('.nd5').value
+      }));
+    }
 
-    }));
+    async function luuTatCa() {
+      const btn = document.getElementById('btnSave');
+      const status = document.getElementById('status');
+      const updatedItems = layDuLieuTuBang();
 
-}
+      btn.disabled = true;
+      btn.innerText = "Đang lưu dữ liệu...";
+      status.innerText = "";
 
-
-// LƯU DỮ LIỆU
-
-async function luuTatCa() {
-
-    const btn = document.getElementById('btnSave');
-    const status = document.getElementById('status');
-
-    const updatedItems = layDuLieuTuBang();
-
-    btn.disabled = true;
-    btn.innerText = 'Đang lưu dữ liệu...';
-
-    status.innerText = '';
-
-    try {
-
+      try {
         const res = await fetch('/api/update', {
-
-            method: 'POST',
-
-            headers: {
-                'Content-Type': 'application/json'
-            },
-
-            body: JSON.stringify({
-
-                tai_khoan: sessionData.tai_khoan,
-
-                items: updatedItems
-
-            })
-
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tai_khoan: sessionData.tai_khoan, items: updatedItems })
         });
-
-        if (!res.ok) {
-            throw new Error('HTTP ' + res.status);
-        }
-
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const result = await res.json();
 
         if (result.success) {
+          status.style.color = "green";
+          status.innerText = "✓ " + result.message;
+          sessionData.items = updatedItems;
+          localStorage.setItem('donViHienTai', JSON.stringify(sessionData));
 
-            status.style.color = '#16845b';
-
-            status.innerText = '✓ ' + result.message;
-
-            sessionData.items = updatedItems;
-
-            localStorage.setItem(
-                'donViHienTai',
-                JSON.stringify(sessionData)
-            );
-
+          renderTable(updatedItems);
+          capNhatThongKeAdmin(updatedItems);
+          if (isAdmin && currentFilter !== 'tat-ca') {
+            const temp = currentFilter;
+            currentFilter = 'tat-ca';
+            toggleDanhSach(temp);
+          }
         } else {
-
-            status.style.color = '#dc3545';
-
-            status.innerText = '✕ ' + result.message;
-
+          status.style.color = "red";
+          status.innerText = "✕ " + result.message;
         }
-
-    } catch (e) {
-
-        status.style.color = '#dc3545';
-
-        status.innerText =
-            '✕ Lỗi kết nối, vui lòng kiểm tra hệ thống và thử lại!';
-
-    } finally {
-
+      } catch (e) {
+        status.style.color = "red";
+        status.innerText = "✕ Lỗi kết nối, vui lòng thử lại!";
+      } finally {
         btn.disabled = false;
-
-        btn.innerText = '✓ Lưu toàn bộ dữ liệu';
-
+        btn.innerText = "Lưu toàn bộ dữ liệu";
+      }
     }
 
-}
-
-
-// XUẤT EXCEL
-
-function xuatExcel() {
-
-    if (typeof XLSX === 'undefined') {
-        alert('Không tải được thư viện Excel. Vui lòng kiểm tra kết nối Internet.');
-        return;
-    }
-
-    const currentRows = layDuLieuTuBang();
-
-    const excelData = currentRows.map(item => ({
-
+    function xuatExcel() {
+      const currentRows = layDuLieuTuBang();
+      
+      const excelData = currentRows.map(item => ({
         "STT": item.stt,
-
         "Đơn vị / Đội": item.ten_don_vi,
-        
-        "Nghị quyết/Kết luận thực hiện Nghị quyết của Ban chấp hành Trung ương Đảng/Bộ Chính trị (đang còn hiệu lực đến ngày 15/12/2026)": item.noidung1,
+        "Nội dung 1": item.noidung1,
+        "Nội dung 2": item.noidung2,
+        "Nội dung 3": item.noidung3,
+        "Nội dung 4": item.noidung4,
+        "Nội dung 5": item.noidung5
+      }));
 
-        "Nghị quyết/Kết luận thực hiện Nghị quyết của Đảng uỷ Công an Trung ương (đang còn hiệu lực đến ngày 15/12/2026)": item.noidung2,
-
-        "Nghị quyết/Kết luận thực hiện Nghị quyết của Tỉnh uỷ (đang còn hiệu lực đến ngày 15/12/2026)": item.noidung3,
-
-        "Nghị quyết của Đảng uỷ Công an tỉnh (đang còn hiệu lực đến ngày 15/12/2026)": item.noidung4,
-
-        "Văn bản triển khai của Đảng uỷ/Ban Thường vụ Đảng uỷ Công an tỉnh": item.noidung5
-
-    }));
-
-    const worksheet = XLSX.utils.json_to_sheet(excelData);
-
-    worksheet['!cols'] = [
-
-        { wch: 8 },
+      const worksheet = XLSX.utils.json_to_sheet(excelData);
+      worksheet['!cols'] = [
+        { wch: 6 },
+        { wch: 25 },
         { wch: 30 },
-        { wch: 35 },
-        { wch: 35 },
-        { wch: 35 },
-        { wch: 35 },
-        { wch: 35 }
+        { wch: 30 },
+        { wch: 30 },
+        { wch: 30 },
+        { wch: 30 }
+      ];
 
-    ];
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "BaoCao");
 
-    const workbook = XLSX.utils.book_new();
-
-    XLSX.utils.book_append_sheet(
-        workbook,
-        worksheet,
-        "BaoCao"
-    );
-
-    const today = new Date();
-
-    const dateString =
-        today.getFullYear() + '-' +
-        String(today.getMonth() + 1).padStart(2, '0') + '-' +
-        String(today.getDate()).padStart(2, '0');
-
-    const fileName =
-        `BaoCao_${sessionData.tai_khoan}_${dateString}.xlsx`;
-
-    XLSX.writeFile(workbook, fileName);
-
-}
-
-
-// ĐĂNG XUẤT
-
-function dangXuat() {
-
-    if (confirm('Bạn có chắc chắn muốn đăng xuất khỏi hệ thống?')) {
-
-        localStorage.removeItem('donViHienTai');
-
-        window.location.href = '/login.html';
-
+      const today = new Date().toISOString().slice(0, 10);
+      const fileName = `BaoCao_${sessionData.tai_khoan}_${today}.xlsx`;
+      XLSX.writeFile(workbook, fileName);
     }
 
-}
-
-</script>
-
+    function dangXuat() {
+      localStorage.removeItem('donViHienTai');
+      window.location.href = '/login.html';
+    }
+  </script>
 </body>
 </html>
