@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Đăng nhập - Hệ thống nhập liệu</title>
+
+<style>
+
+:root {
+    --primary: #1f3c88;
+    --primary-dark: #162d68;
+    --primary-light: #eef3ff;
+    --bg: #f3f5f9;
+    --text: #25324b;
+    --muted: #718096;
+    --border: #dce3ef;
+    --danger: #dc3545;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 15% 20%, #e5edff 0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #e5edff 0, transparent 35%),
+        var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* LOGIN CARD */
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(23, 48, 100, .12);
+    border: 1px solid rgba(220,227,239,.8);
+}
+
+/* HEADER */
+
+.login-header {
+    background: linear-gradient(125deg, #162d68, #2853a5);
+    padding: 35px 25px 30px;
+    text-align: center;
+    color: white;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 16px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.login-header h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.login-header p {
+    margin: 9px 0 0;
+    color: #d5e1ff;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FORM */
+
+.login-body {
+    padding: 30px;
+}
+
+.form-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-title h3 {
+    margin: 0;
+    color: var(--primary-dark);
+    font-size: 19px;
+}
+
+.form-title p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* INPUT */
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap input {
+    width: 100%;
+    height: 47px;
+    padding: 0 43px 0 43px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+    transition: .2s;
+}
+
+.input-wrap input:focus {
+    border-color: #3564c5;
+    box-shadow: 0 0 0 3px rgba(53,100,197,.12);
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 17px;
+    color: #8290a8;
+    pointer-events: none;
+}
+
+.toggle-pass {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    width: auto;
+    padding: 5px;
+    margin: 0;
+    cursor: pointer;
+    font-size: 17px;
+    color: #718096;
+}
+
+.toggle-pass:hover {
+    color: var(--primary);
+}
+
+/* BUTTON */
+
+.btn-login {
+    width: 100%;
+    height: 48px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #1f3c88, #315bb1);
+    color: white;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+    box-shadow: 0 4px 12px rgba(31,60,136,.2);
+}
+
+.btn-login:hover {
+    background: linear-gradient(120deg, #162d68, #244991);
+    transform: translateY(-1px);
+}
+
+.btn-login:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* MESSAGE */
+
+.message {
+    min-height: 20px;
+    margin: 14px 0 0;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.error {
+    color: var(--danger);
+}
+
+.message.success {
+    color: #16845b;
+}
+
+/* FOOTER */
+
+.login-footer {
+    padding: 16px;
+    text-align: center;
+    background: #f8faff;
+    border-top: 1px solid #edf0f5;
+    color: #8a94a6;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:480px) {
+
+    .login-body {
+        padding: 25px 20px;
+    }
+
+    .login-header {
+        padding: 28px 20px;
+    }
+
+    .login-header h2 {
+        font-size: 18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- HEADER -->
+
+    <div class="login-header">
+
+        <div class="logo">
+    <img src="/logo.png" alt="Logo đơn vị">
+</div>
+
+        <h2>HỆ THỐNG NHẬP LIỆU ĐƠN VỊ</h2>
+
+        <p>
+            Hệ thống quản lý và tổng hợp<br>
+            thông tin báo cáo nội bộ
+        </p>
+
+    </div>
+
+    <!-- LOGIN FORM -->
+
+    <div class="login-body">
+
+        <div class="form-title">
+
+            <h3>ĐĂNG NHẬP HỆ THỐNG</h3>
+
+            <p>Vui lòng nhập thông tin tài khoản để tiếp tục</p>
+
+        </div>
+
+        <form id="loginForm" onsubmit="event.preventDefault(); dangNhap();">
+
+            <div class="form-group">
+
+                <label for="user">Tài khoản</label>
+
+                <div class="input-wrap">
+
+                    <span class="input-icon">👤</span>
+
+                    <input
+                        type="text"
+                        id="user"
+                        placeholder="Nhập tài khoản"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="pass">Mật khẩu</label>
+
+                <div class="input-wrap">
+
+                    <span class="input-icon">🔒</span>
+
+                    <input
+                        type="password"
+                        id="pass"
+                        placeholder="Nhập mật khẩu"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-pass"
+                        id="togglePass"
+                        onclick="hienMatKhau()"
+                        aria-label="Hiện hoặc ẩn mật khẩu"
+                    >◉</button>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-login" id="btnLogin">
+                ĐĂNG NHẬP
+            </button>
+
+            <p id="msg" class="message"></p>
+
+        </form>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="login-footer">
+        HỆ THỐNG QUẢN LÝ VÀ TỔNG HỢP DỮ LIỆU NỘI BỘ
+        <br>
+        © 2026 - All rights reserved
+    </div>
+
+</div>
+
+<script>
+
+// HIỆN / ẨN MẬT KHẨU
+
+function hienMatKhau() {
+
+    const pass = document.getElementById('pass');
+    const toggle = document.getElementById('togglePass');
+
+    if (pass.type === 'password') {
+
+        pass.type = 'text';
+        toggle.innerText = '⊘';
+
+    } else {
+
+        pass.type = 'password';
+        toggle.innerText = '◉';
+
+    }
+
+}
+
+
+// ĐĂNG NHẬP
+
+async function dangNhap() {
+
+    const btn = document.getElementById('btnLogin');
+    const msg = document.getElementById('msg');
+
+    const tai_khoan =
+        document.getElementById('user').value.trim();
+
+    const mat_khau =
+        document.getElementById('pass').value.trim();
+
+    if (!tai_khoan || !mat_khau) {
+
+        msg.className = 'message error';
+        msg.innerText =
+            'Vui lòng nhập đầy đủ tài khoản và mật khẩu!';
+
+        return;
+
+    }
+
+    btn.disabled = true;
+    btn.innerText = 'ĐANG XÁC THỰC...';
+
+    msg.innerText = '';
+    msg.className = 'message';
+
+    try {
+
+        const res = await fetch('/api/login', {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify({
+                tai_khoan,
+                mat_khau
+            })
+
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+
+            msg.className = 'message success';
+
+            msg.innerText = 'Đăng nhập thành công!';
+
+            localStorage.setItem(
+                'donViHienTai',
+                JSON.stringify(data)
+            );
+
+            btn.innerText = 'ĐANG CHUYỂN TRANG...';
+
+            setTimeout(() => {
+
+                window.location.href = '/index.html';
+
+            }, 400);
+
+        } else {
+
+            msg.className = 'message error';
+
+            msg.innerText =
+                data.message || 'Tài khoản hoặc mật khẩu không chính xác!';
+
+        }
+
+    } catch (err) {
+
+        msg.className = 'message error';
+
+        msg.innerText =
+            'Không thể kết nối đến máy chủ! Vui lòng thử lại.';
+
+    } finally {
+
+        if (!localStorage.getItem('donViHienTai')) {
+
+            btn.disabled = false;
+            btn.innerText = 'ĐĂNG NHẬP';
+
+        }
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
