@@ -125,12 +125,13 @@
       table-layout: fixed; 
     }
     
-    th, td { 
-      border: 1px solid #ddd; 
-      padding: 6px; 
-      text-align: left; 
-      vertical-align: top; 
-      word-wrap: break-word;
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     
     th { 
@@ -167,6 +168,178 @@
     .btn-excel:hover { background: #155734; }
     .logout { background: #dc3545; color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; }
     #status { margin-left: 10px; font-weight: bold; font-size: 14px; }
+
+    /* Tối ưu giao diện điện thoại */
+    @media (max-width: 700px) {
+      body {
+        padding: 8px;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .container {
+        padding: 12px;
+        border-radius: 8px;
+      }
+
+      .header {
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      #tenTaiKhoan {
+        font-size: 18px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      #soLuongDoi {
+        display: block;
+        margin-top: 4px;
+        line-height: 1.4;
+      }
+
+      .logout {
+        flex: 0 0 auto;
+        padding: 9px 10px;
+        font-size: 13px;
+      }
+
+      .stat-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .btn-stat {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 7px;
+        font-size: 13px;
+        line-height: 1.3;
+        white-space: normal;
+      }
+
+      #btnStatTatCa {
+        grid-column: 1 / -1;
+      }
+
+      #statDetailBox {
+        padding: 10px;
+        font-size: 13px;
+      }
+
+      .stat-detail-list {
+        grid-template-columns: 1fr;
+        padding-left: 22px;
+        gap: 2px;
+      }
+
+      /* Chuyển mỗi dòng của bảng thành một thẻ riêng trên điện thoại */
+      .table-wrapper {
+        max-height: none;
+        overflow: visible;
+        border: 0;
+      }
+
+      table, tbody {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      #tableBody tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        margin: 0 0 12px;
+        border: 1px solid #cfd8e3;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0,0,0,.06);
+      }
+
+      #tableBody td {
+        display: block;
+        min-width: 0;
+        padding: 9px;
+        border: 0;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 14px;
+      }
+
+      #tableBody td:nth-child(1) {
+        grid-column: 1;
+        background: #f1f5f9;
+        font-size: 13px;
+      }
+
+      #tableBody td:nth-child(2) {
+        grid-column: 2;
+        background: #f1f5f9;
+        font-size: 13px;
+      }
+
+      #tableBody td:nth-child(n+3) {
+        grid-column: 1 / -1;
+      }
+
+      #tableBody td:nth-child(n+3)::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 6px;
+        color: #174a7e;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      #tableBody td:nth-child(2) strong {
+        overflow-wrap: anywhere;
+      }
+
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 76px;
+        padding: 9px;
+        font-size: 16px;
+        line-height: 1.45;
+        border-radius: 6px;
+        resize: vertical;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .btn-save, .btn-excel {
+        width: 100%;
+        min-height: 44px;
+        padding: 11px 12px;
+        font-size: 15px;
+      }
+
+      #status {
+        display: block;
+        margin: 2px 0 0;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    @media (max-width: 380px) {
+      body { padding: 5px; }
+      .container { padding: 9px; }
+      #tenTaiKhoan { font-size: 16px; }
+      .logout { font-size: 12px; padding: 8px; }
+      .btn-stat { font-size: 12px; }
+      #tableBody td { padding: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -344,11 +517,11 @@
           <tr data-stt="${escapeHTML(item.stt)}" data-tendonvi="${escapeHTML(item.ten_don_vi || '')}" ${rowClass}>
             <td style="text-align:center; font-weight:bold;">${escapeHTML(item.stt)}</td>
             <td><strong>${escapeHTML(item.ten_don_vi || '')}</strong>${badgeHtml}</td>
-            <td><textarea rows="4" class="nd1">${escapeHTML(item.noidung1 || '')}</textarea></td>
-            <td><textarea rows="4" class="nd2">${escapeHTML(item.noidung2 || '')}</textarea></td>
-            <td><textarea rows="4" class="nd3">${escapeHTML(item.noidung3 || '')}</textarea></td>
-            <td><textarea rows="4" class="nd4">${escapeHTML(item.noidung4 || '')}</textarea></td>
-            <td><textarea rows="4" class="nd5">${escapeHTML(item.noidung5 || '')}</textarea></td>
+            <td data-label="Nội dung 1"><textarea rows="4" class="nd1">${escapeHTML(item.noidung1 || '')}</textarea></td>
+            <td data-label="Nội dung 2"><textarea rows="4" class="nd2">${escapeHTML(item.noidung2 || '')}</textarea></td>
+            <td data-label="Nội dung 3"><textarea rows="4" class="nd3">${escapeHTML(item.noidung3 || '')}</textarea></td>
+            <td data-label="Nội dung 4"><textarea rows="4" class="nd4">${escapeHTML(item.noidung4 || '')}</textarea></td>
+            <td data-label="Nội dung 5"><textarea rows="4" class="nd5">${escapeHTML(item.noidung5 || '')}</textarea></td>
           </tr>
         `;
       }).join('');
