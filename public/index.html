@@ -173,10 +173,13 @@ body {
     color: var(--muted);
 }
 
+
 /* TABLE */
 
 .table-wrapper {
-    overflow: auto;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
     border: 1px solid var(--border);
     border-radius: 9px;
     max-height: 72vh;
@@ -184,35 +187,57 @@ body {
 
 table {
     width: 100%;
-    min-width: 1100px;
+    min-width: 100%;
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
 }
 
+/* Tiêu đề bảng */
 thead th {
     position: sticky;
     top: 0;
     z-index: 5;
     background: #1f3c88;
     color: white;
-    padding: 15px 12px;
-    font-size: 13px;
+    padding: 10px 6px;
+    font-size: 12px;
     font-weight: 600;
-    text-align: left;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.4;
     border-right: 1px solid rgba(255,255,255,.12);
-    white-space: nowrap;
+
+    /* Cho phép tiêu đề tự xuống dòng */
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
-thead th:first-child {
+/* Phân chia độ rộng các cột */
+thead th:nth-child(1),
+tbody td:nth-child(1) {
+    width: 5%;
     text-align: center;
 }
 
+thead th:nth-child(2),
+tbody td:nth-child(2) {
+    width: 17%;
+}
+
+thead th:nth-child(n+3),
+tbody td:nth-child(n+3) {
+    width: 15.6%;
+}
+
 tbody td {
-    padding: 10px;
+    padding: 10px 7px;
     border-bottom: 1px solid #e9edf4;
     border-right: 1px solid #edf0f5;
     vertical-align: top;
-    font-size: 13px;
+    font-size: 12px;
+    overflow-wrap: break-word;
 }
 
 tbody tr:nth-child(even) {
@@ -233,10 +258,28 @@ tbody td:first-child {
 .unit-name {
     font-weight: 600;
     color: #263b66;
-    line-height: 1.6;
-    min-width: 160px;
+    line-height: 1.5;
+    min-width: 0;
     padding-top: 5px;
     display: block;
+}
+
+/* Ô nhập liệu */
+textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 125px;
+    padding: 9px;
+    border: 1px solid #dce2ed;
+    border-radius: 7px;
+    background: white;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #344054;
+    resize: vertical;
+    outline: none;
+    transition: .2s;
 }
 
 /* TEXTAREA */
