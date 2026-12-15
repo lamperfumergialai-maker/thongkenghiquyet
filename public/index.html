@@ -417,11 +417,12 @@
       const excelData = currentRows.map(item => ({
         "STT": item.stt,
         "Đơn vị / Đội": item.ten_don_vi,
-        "Nội dung 1": item.noidung1,
-        "Nội dung 2": item.noidung2,
-        "Nội dung 3": item.noidung3,
-        "Nội dung 4": item.noidung4,
-        "Nội dung 5": item.noidung5
+        
+        "Nghị quyết/Kết luận thực hiện Nghị quyết của Ban chấp hành Trung ương Đảng/Bộ Chính trị (đang còn hiệu lực đến ngày 15/12/2026)": item.noidung1,
+        "Nghị quyết/Kết luận thực hiện Nghị quyết của Đảng uỷ Công an Trung ương (đang còn hiệu lực đến ngày 15/12/2026)": item.noidung2,
+        "Nghị quyết/Kết luận thực hiện Nghị quyết của Tỉnh uỷ (đang còn hiệu lực đến ngày 15/12/2026)": item.noidung3,
+        "Nghị quyết của Đảng uỷ Công an tỉnh (đang còn hiệu lực đến ngày 15/12/2026)": item.noidung4,
+        "Văn bản triển khai của Đảng uỷ/Ban Thường vụ Đảng uỷ Công an tỉnh": item.noidung5
       }));
 
       const worksheet = XLSX.utils.json_to_sheet(excelData);
